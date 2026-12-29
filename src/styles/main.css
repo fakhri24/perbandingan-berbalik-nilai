@@ -1,0 +1,331 @@
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol {
+    margin: 0;
+  }
+
+  input,
+  button,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    inset-inline-start: -9999px;
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--color-primary);
+    color: var(--color-primary-fg);
+    border-radius: var(--radius-btn);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    position: fixed;
+    inset-inline-start: var(--space-4);
+    inset-block-start: var(--space-4);
+    z-index: 100;
+  }
+
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-block-end: 1px solid var(--color-border);
+    background-color: var(--color-topbar-bg);
+    backdrop-filter: blur(12px);
+  }
+
+  .header-inner {
+    max-width: 1220px;
+    margin-inline: auto;
+    padding: 10px var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary);
+    color: var(--color-primary-fg);
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-weight: 800;
+    font-size: 0.98rem;
+    line-height: 1.2;
+  }
+
+  .brand-sub {
+    font-size: 0.76rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .teacher-bar {
+    background-color: var(--color-warn-bg);
+    color: var(--color-warn-fg);
+    border-block-end: 1px solid var(--color-warn-border);
+  }
+
+  .teacher-bar-inner {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding: 10px var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: 0.875rem;
+  }
+
+  .app-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding: var(--space-5) var(--space-4);
+    display: grid;
+    gap: 32px;
+  }
+
+  .hero-banner {
+    background-color: var(--color-primary);
+    color: var(--color-primary-fg);
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 4vw, 40px);
+    box-shadow: var(--shadow-elevated);
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  [data-theme="dark"] .hero-banner {
+    background-color: var(--color-surface-elevated);
+    color: var(--color-text);
+    border: 1px solid var(--color-primary-border);
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background-color: rgb(15 23 42 / 0.24);
+    border: 1px solid rgb(255 255 255 / 0.35);
+  }
+
+  [data-theme="dark"] .hero-kicker {
+    background-color: var(--color-primary-soft-bg);
+    color: var(--color-primary-soft-fg);
+    border-color: var(--color-primary-border);
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    max-width: 24ch;
+  }
+
+  .hero-desc {
+    max-width: 68ch;
+    font-size: 0.98rem;
+    opacity: 0.95;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-block-start: 4px;
+  }
+
+  .module-section {
+    scroll-margin-top: 84px;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .app-footer {
+    margin-block-start: 24px;
+    border-block-start: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+
+  .footer-inner {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding: 20px var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: 0.84rem;
+    color: var(--color-text-muted);
+  }
+
+  .footer-link {
+    color: var(--color-primary-text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .footer-link:hover {
+    text-decoration: underline;
+  }
+
+  .confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  [data-ui="confetti-canvas"] {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  @media (max-width: 720px) {
+    .app-header {
+      position: static;
+    }
+  }
+}
+
+@layer states {
+  [hidden],
+  [data-state="closed"] {
+    display: none;
+  }
+}
+
+@layer print {
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #111827;
+    }
+
+    .app-header,
+    .teacher-bar,
+    .app-main,
+    .app-footer,
+    .worksheet-toolbar,
+    .no-print {
+      display: none;
+    }
+
+    .worksheet-dialog {
+      position: static;
+      display: block;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      background-color: #ffffff;
+      color: #111827;
+      opacity: 1;
+      overflow: visible;
+    }
+
+    .worksheet-dialog::backdrop {
+      display: none;
+    }
+
+    .worksheet-paper {
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .worksheet-block {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+}

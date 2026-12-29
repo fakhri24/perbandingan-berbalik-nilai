@@ -1,33 +1,29 @@
 {
   "name": "perbandingan-berbalik-nilai",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "private": true,
   "type": "module",
-  "description": "Media Pembelajaran Interaktif Matematika SMA - Perbandingan Berbalik Nilai",
-  "main": "index.js",
+  "description": "Media Pembelajaran Interaktif Matematika SMA - Perbandingan Berbalik Nilai (Modern Vanilla JS)",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "dev": "node ./scripts/dev-server.mjs",
+    "open": "node ./scripts/dev-server.mjs --open",
+    "build": "node ./scripts/build.mjs",
+    "preview": "node ./scripts/dev-server.mjs --dir=dist --port=4173 --no-reload",
+    "check:types": "tsc -p jsconfig.json --noEmit",
+    "check:lint": "biome check src scripts tests",
+    "format": "biome check --write src scripts tests",
+    "test:arch": "vitest run tests/arch",
+    "test:unit": "vitest run tests/unit",
+    "test:e2e": "playwright test",
+    "verify": "pnpm check:types && pnpm check:lint && pnpm test:arch && pnpm test:unit && pnpm test:e2e"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "canvas-confetti": "^1.9.4",
-    "katex": "^0.19.0",
-    "lucide-react": "^1.55.0",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/canvas-confetti": "^1.9.0",
-    "@types/katex": "^0.16.8",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.2",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.4"
+    "@axe-core/playwright": "^4.10.1",
+    "@biomejs/biome": "1.9.4",
+    "@playwright/test": "^1.51.0",
+    "fast-check": "^3.23.2",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
   }
 }

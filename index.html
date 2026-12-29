@@ -1,20 +1,656 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📉</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Perbandingan Berbalik Nilai - Media Pembelajaran Matematika SMA</title>
-    <meta name="description" content="Media Pembelajaran Interaktif Matematika SMA: Konsep Perbandingan Berbalik Nilai, Simulasi Grafik Hiperbola, Contoh Soal Mobil, dan Latihan Soal Padang Rumput." />
-    <!-- KaTeX CSS for LaTeX Math Formulas -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-    <!-- Google Fonts Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Perbandingan Berbalik Nilai — Media Pembelajaran Matematika SMA</title>
+    <meta
+      name="description"
+      content="Media Pembelajaran Interaktif Matematika SMA: Konsep Perbandingan Berbalik Nilai, Simulasi Grafik Hiperbola, Contoh Soal Mobil, dan Latihan Soal Padang Rumput."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23286983'/><path d='M18 22 Q28 74 84 82' fill='none' stroke='%23faf4ed' stroke-width='9' stroke-linecap='round'/></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <link rel="stylesheet" href="./src/styles/components.css" />
+    <script type="module" src="./src/main.js"></script>
   </head>
-  <body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+    <header class="app-header no-print">
+      <div class="header-inner">
+        <div class="brand-wrap">
+          <div class="brand-badge" aria-hidden="true">📉</div>
+          <div>
+            <div class="brand-title">Perbandingan Berbalik Nilai</div>
+            <div class="brand-sub">Matematika SMA Fase E • Kurikulum Merdeka</div>
+          </div>
+        </div>
+
+        <nav class="segmented-control" aria-label="Navigasi modul pembelajaran">
+          <button type="button" class="seg-btn" data-action="select-tab" data-tab="all" data-state="active" aria-pressed="true">
+            Semua Modul
+          </button>
+          <button type="button" class="seg-btn" data-action="select-tab" data-tab="teori" data-state="idle" aria-pressed="false">
+            Teori Dasar
+          </button>
+          <button type="button" class="seg-btn" data-action="select-tab" data-tab="lab" data-state="idle" aria-pressed="false">
+            Lab Hiperbola
+          </button>
+          <button type="button" class="seg-btn" data-action="select-tab" data-tab="contoh" data-state="idle" aria-pressed="false">
+            Contoh Soal 6
+          </button>
+          <button type="button" class="seg-btn" data-action="select-tab" data-tab="latihan" data-state="idle" aria-pressed="false">
+            Latihan Soal 9–12
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="btn"
+            data-action="toggle-theme"
+            data-state="light"
+            aria-pressed="false"
+            aria-label="Ubah ke Tema Gelap"
+          >
+            <span aria-hidden="true">◐</span>
+            <span data-ref="theme-label">Gelap</span>
+          </button>
+          <button
+            type="button"
+            class="btn"
+            data-action="toggle-teacher-mode"
+            data-state="idle"
+            aria-pressed="false"
+          >
+            Mode Guru
+          </button>
+          <button type="button" class="btn btn-primary" data-action="open-worksheet">
+            Cetak LKPD
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="teacher-bar no-print" data-ref="teacher-bar" data-state="closed" role="region" aria-label="Kontrol Mode Guru">
+      <div class="teacher-bar-inner">
+        <div>
+          <strong>Panel Guru Aktif:</strong> Anda dapat mengontrol keterbukaan kunci jawaban dan mencetak lembar kerja siswa.
+        </div>
+        <button
+          type="button"
+          class="btn"
+          data-action="toggle-force-solutions"
+          aria-pressed="false"
+        >
+          Tampilkan Semua Kunci &amp; Pembahasan
+        </button>
+      </div>
+    </div>
+
+    <main id="konten-utama" class="app-main">
+      <section class="hero-banner" aria-labelledby="judul-utama">
+        <span class="hero-kicker">Media Pembelajaran Digital Matematika SMA</span>
+        <h1 id="judul-utama" class="hero-title">
+          Eksplorasi Konseptual &amp; Praktis Perbandingan Berbalik Nilai
+        </h1>
+        <p class="hero-desc">
+          Portal pembelajaran interaktif materi perbandingan berbalik nilai (<em>inverse proportion</em>). Dilengkapi formulasi matematis baku SMA, laboratorium kurva hiperbola interaktif, telaah kasus perjalanan mobil, dan pemecahan masalah padang rumput Pak Burhan.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-hero-light" data-action="select-tab" data-tab="teori" data-scroll-target="teori">
+            Pelajari Teori
+          </button>
+          <button type="button" class="btn btn-hero-outline" data-action="select-tab" data-tab="lab" data-scroll-target="lab">
+            Coba Lab Visual
+          </button>
+          <button type="button" class="btn btn-success" data-action="select-tab" data-tab="latihan" data-scroll-target="latihan">
+            Kuis Soal 9–12
+          </button>
+        </div>
+      </section>
+
+      <!-- Seksi 1: Teori Dasar -->
+      <section class="module-section" data-section="teori" data-state="open" aria-labelledby="judul-teori">
+        <article class="panel-card">
+          <span class="section-kicker">Materi Pembelajaran Matematika Fase E / Kelas X SMA</span>
+          <h2 id="judul-teori" class="section-title">Konsep Perbandingan Berbalik Nilai</h2>
+          <p class="section-sub">
+            Perbandingan berbalik nilai (<em>inverse proportion</em>) merupakan relasi fungsional antara dua variabel, di mana kenaikan nilai suatu variabel mengakibatkan penurunan proporsional pada variabel lainnya dengan <strong>hasil kali pasangan variabel bernilai konstan</strong>.
+          </p>
+
+          <div class="rumus-chip-grid">
+            <div class="rumus-chip">
+              <span class="rumus-label">Bentuk Persamaan Hasil Kali Konstan</span>
+              <div>$$x \cdot y = k \quad \iff \quad y = \frac{k}{x}$$</div>
+              <p class="rumus-note">dengan <span class="nw">$k \in \mathbb{R}^+, k \neq 0$</span> menyatakan konstanta perbandingan.</p>
+            </div>
+            <div class="rumus-chip">
+              <span class="rumus-label">Rumus Perbandingan Dua Kondisi</span>
+              <div>$$\frac{a_1}{a_2} = \frac{b_2}{b_1} \quad \iff \quad a_1 \cdot b_1 = a_2 \cdot b_2$$</div>
+              <p class="rumus-note">Variabel kondisi pertama berpasangan terbalik terhadap kondisi kedua.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel-card">
+          <h3 class="section-title">Komparasi: Perbandingan Senilai vs Perbandingan Berbalik Nilai</h3>
+          <div
+            class="data-table-wrap"
+            tabindex="0"
+            role="region"
+            aria-label="Tabel komparasi perbandingan senilai dan berbalik nilai"
+          >
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Parameter Karakteristik</th>
+                  <th scope="col">Perbandingan Senilai (<em>Direct</em>)</th>
+                  <th scope="col">Perbandingan Berbalik Nilai (<em>Inverse</em>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Relasi Antar Variabel</strong></td>
+                  <td>Jika $x$ meningkat, maka $y$ meningkat searah.</td>
+                  <td>Jika $x$ meningkat, maka $y$ menurun terbalik.</td>
+                </tr>
+                <tr>
+                  <td><strong>Besaran Konstan</strong></td>
+                  <td>Hasil bagi konstan: $\frac{y}{x} = k$</td>
+                  <td><strong>Hasil kali konstan:</strong> $x \cdot y = k$</td>
+                </tr>
+                <tr>
+                  <td><strong>Bentuk Persamaan Proporsi</strong></td>
+                  <td>$\frac{a_1}{a_2} = \frac{b_1}{b_2}$</td>
+                  <td>$\frac{a_1}{a_2} = \frac{b_2}{b_1}$ atau $a_1 b_1 = a_2 b_2$</td>
+                </tr>
+                <tr>
+                  <td><strong>Bentuk Geometri Grafik</strong></td>
+                  <td>Garis lurus linier berpangkal di titik asal $(0,0)$.</td>
+                  <td>Kurva hiperbola mulus asimtotik terhadap sumbu koordinat.</td>
+                </tr>
+                <tr>
+                  <td><strong>Contoh Kasus Sehari-hari</strong></td>
+                  <td>Jumlah barang dibeli dengan total biaya belanja.</td>
+                  <td>Kecepatan terhadap waktu tempuh; banyak pekerja terhadap durasi proyek.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel-card-dark">
+          <span class="section-kicker-dark">Analisis Matematis Grafik Hiperbola</span>
+          <h3 class="section-title">Sifat Geometris Kurva $y = \frac{k}{x}$ pada Kuadran I</h3>
+          <ul class="asymptote-list">
+            <li class="asymptote-item">
+              <span class="asymptote-bullet" aria-hidden="true">✓</span>
+              <div>
+                <strong>Asimtot Tegak (Sumbu Y, $x = 0$):</strong> Kurva mendekati sumbu vertikal ($y \to \infty$ saat $x \to 0^+$), namun tidak pernah menyentuh sumbu Y karena pembagian dengan nol tidak terdefinisi.
+              </div>
+            </li>
+            <li class="asymptote-item">
+              <span class="asymptote-bullet" aria-hidden="true">✓</span>
+              <div>
+                <strong>Asimtot Datar (Sumbu X, $y = 0$):</strong> Seiring pertambahan $x \to \infty$, nilai $y$ mendekati nol secara asimtotik ($y \to 0$).
+              </div>
+            </li>
+            <li class="asymptote-item">
+              <span class="asymptote-bullet" aria-hidden="true">✓</span>
+              <div>
+                <strong>Invariansi Luas Persegi Panjang:</strong> Luas daerah antara titik $(x, y)$ dan kedua sumbu selalu tetap sebesar $L = x \cdot y = k$ satuan luas.
+              </div>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Seksi 2: Lab Hiperbola -->
+      <section class="module-section" data-section="lab" data-state="open" aria-labelledby="judul-lab">
+        <article class="panel-card">
+          <div class="section-header-row">
+            <div>
+              <span class="section-kicker">Laboratorium Visual</span>
+              <h2 id="judul-lab" class="section-title">Simulasi Grafik Kurva Hiperbola</h2>
+              <p class="section-sub">
+                Geser nilai <strong>Konstanta ($k$)</strong> dan <strong>Variabel $x$</strong> untuk mengamati sifat kurva asimtotik.
+              </p>
+            </div>
+            <button type="button" class="btn" data-action="reset-lab">
+              Reset Nilai Acuan
+            </button>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="control-stack">
+              <div class="slider-card">
+                <div class="slider-head">
+                  <label for="slider-k">Konstanta Hasil Kali ($k$)</label>
+                  <span class="mono-pill" data-ref="k-badge">k = 12</span>
+                </div>
+                <input
+                  id="slider-k"
+                  class="range-input"
+                  type="range"
+                  min="4"
+                  max="24"
+                  step="1"
+                  value="12"
+                  data-ref="k-slider"
+                />
+                <div class="range-scale">
+                  <span>k = 4</span>
+                  <span>k = 12 (Referensi)</span>
+                  <span>k = 24</span>
+                </div>
+              </div>
+
+              <div class="slider-card">
+                <div class="slider-head">
+                  <label for="slider-x">Variabel Bebas ($x$: Waktu / Bulan)</label>
+                  <span class="mono-pill mono-pill-success" data-ref="x-badge">x = 3</span>
+                </div>
+                <input
+                  id="slider-x"
+                  class="range-input"
+                  type="range"
+                  min="1"
+                  max="12"
+                  step="0.5"
+                  value="3"
+                  data-ref="x-slider"
+                />
+                <div class="range-scale">
+                  <span>1 bulan</span>
+                  <span>6 bulan</span>
+                  <span>12 bulan</span>
+                </div>
+              </div>
+
+              <div class="realtime-box">
+                <div class="rumus-label">Hasil Perhitungan Real-Time</div>
+                <div class="realtime-grid">
+                  <div class="realtime-stat">
+                    <div class="score-label">Variabel Terikat ($y$)</div>
+                    <div class="realtime-num"><span data-ref="y-value">4</span> <span class="rumus-note">pekerja</span></div>
+                  </div>
+                  <div class="realtime-stat">
+                    <div class="score-label">Hasil Kali ($x \cdot y$)</div>
+                    <div class="realtime-num"><span data-ref="product-value">12.0</span> <span class="rumus-note">(= k)</span></div>
+                  </div>
+                </div>
+                <div class="realtime-note" data-ref="lab-info-math"></div>
+              </div>
+            </div>
+
+            <div class="control-stack">
+              <div class="svg-frame">
+                <svg
+                  class="svg-canvas"
+                  viewBox="0 0 520 360"
+                  role="img"
+                  aria-label="Grafik kurva hiperbola y sama dengan k dibagi x"
+                  data-ref="hyperbola-svg"
+                ></svg>
+              </div>
+              <p class="svg-caption">
+                Kurva hiperbola tidak pernah menyentuh sumbu X maupun sumbu Y (garis asimtot: $x \neq 0$ dan $y \neq 0$).
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Seksi 3: Contoh Soal 6 -->
+      <section class="module-section" data-section="contoh" data-state="open" aria-labelledby="judul-contoh">
+        <article class="panel-card">
+          <span class="section-kicker">Analisis Studi Kasus Fisis</span>
+          <h2 id="judul-contoh" class="section-title">
+            Contoh Soal 6: Grafik Perjalanan Menggunakan Mobil
+          </h2>
+          <p class="section-sub">
+            Perhatikan grafik kurva hiperbola antara kecepatan rata-rata mobil ($v$, km/jam) dan waktu tempuh ($t$, jam) pada jarak tetap <span class="nw">$s = 60\text{ km}$</span> berikut.
+          </p>
+
+          <div class="two-col-even">
+            <div class="svg-frame">
+              <div class="svg-frame-head">
+                <span>Kurva Hiperbola: $v \cdot t = 60\text{ km}$</span>
+                <button
+                  type="button"
+                  class="btn-graph-toggle"
+                  data-action="toggle-car-target"
+                  data-state="idle"
+                  aria-pressed="false"
+                >
+                  + Titik Soal (90 km/jam)
+                </button>
+              </div>
+              <svg
+                class="svg-canvas"
+                viewBox="0 0 480 370"
+                role="group"
+                aria-label="Grafik perjalanan mobil v kali t sama dengan 60 kilometer"
+                data-ref="car-svg"
+              ></svg>
+              <div class="svg-tooltip" data-ref="car-tooltip" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="control-stack">
+              <div class="question-prompt">
+                Soal 6: Berdasarkan grafik di samping, jika kecepatan rata-rata mobil ditingkatkan menjadi <strong>90 km/jam</strong>, maka waktu perjalanan yang ditempuh mobil tersebut adalah ....
+              </div>
+
+              <div class="control-stack">
+                <div class="score-label">Pilih Jawaban Anda:</div>
+                <div class="options-grid-2" data-ref="example-options"></div>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-soft"
+                data-action="toggle-example-solution"
+                aria-expanded="false"
+              >
+                <span data-ref="example-solution-label">Lihat Pembahasan Lengkap SMA</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="solution-box" data-ref="example-solution" data-state="closed">
+            <h3>Pembahasan Matematis Langkah Demi Langkah</h3>
+            <div class="steps-grid">
+              <div class="step-card">
+                <strong>Langkah 1: Menentukan Konstanta Jarak</strong>
+                <p>Ambil sembarang titik koordinat pada grafik, misalnya $(1, 60)$:</p>
+                <div class="step-math">
+                  $$\begin{aligned} s &= v \cdot t \\ &= 60 \times 1 \\ &= 60\text{ km} \end{aligned}$$
+                </div>
+              </div>
+              <div class="step-card">
+                <strong>Langkah 2: Menghitung Waktu Tempuh</strong>
+                <p>Substitusi jarak $s = 60\text{ km}$ dan kecepatan $v = 90\text{ km/jam}$:</p>
+                <div class="step-math">
+                  $$\begin{aligned} t &= \frac{s}{v} \\ &= \frac{60}{90} \\ &= \frac{2}{3}\text{ jam} \end{aligned}$$
+                </div>
+              </div>
+              <div class="step-card">
+                <strong>Langkah 3: Konversi Satuan Waktu</strong>
+                <p>Ubah satuan jam menjadi menit ($1\text{ jam} = 60\text{ menit}$):</p>
+                <div class="step-math">
+                  $$\begin{aligned} t &= \frac{2}{3} \times 60\text{ menit} \\ &= \boxed{40\text{ menit}} \end{aligned}$$
+                </div>
+              </div>
+            </div>
+
+            <div class="conclusion-bar">
+              Kesimpulan Akhir: Waktu yang dibutuhkan adalah 40 menit. Pilihan jawaban yang tepat adalah (GG).
+            </div>
+
+            <div class="calc-box">
+              <div>
+                <div class="rumus-label">Kalkulator Simulasi Kecepatan Lain</div>
+                <div class="rumus-note">Uji kecepatan apa pun untuk melihat waktu tempuh pada rute 60 km ini:</div>
+              </div>
+              <div class="calc-controls">
+                <label class="skip-link" for="input-kecepatan">Kecepatan uji dalam km per jam</label>
+                <input
+                  id="input-kecepatan"
+                  class="calc-input"
+                  type="number"
+                  min="10"
+                  max="200"
+                  value="90"
+                  data-ref="speed-input"
+                />
+                <span>km/jam →</span>
+                <span class="mono-pill" data-ref="speed-output">40 menit</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Seksi 4: Latihan Soal 9-12 -->
+      <section class="module-section" data-section="latihan" data-state="open" aria-labelledby="judul-latihan">
+        <article class="panel-card">
+          <div class="section-header-row">
+            <div>
+              <span class="section-kicker">Latihan Mandiri Interaktif</span>
+              <h2 id="judul-latihan" class="section-title">
+                Latihan Soal Nomor 9–12: Padang Rumput Pak Burhan
+              </h2>
+              <p class="section-sub">
+                Uji pemahaman konsep perbandingan berbalik nilai dan laju kerja gabungan (<em>work rate</em>).
+              </p>
+            </div>
+            <div class="header-actions">
+              <div class="score-box">
+                <div class="score-label">Skor Anda</div>
+                <div class="score-num" data-ref="practice-score">0 / 4</div>
+              </div>
+              <button
+                type="button"
+                class="btn"
+                data-action="reset-practice"
+                aria-label="Reset semua jawaban latihan"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="stimulus-box">
+            <strong>🌾 Stimulus Bacaan (Dasar untuk Soal Nomor 9–12)</strong>
+            <p>
+              Pak Burhan memiliki tiga ekor hewan ternak, yaitu seekor <strong>sapi</strong>, seekor <strong>kerbau</strong>, dan seekor <strong>kambing</strong>. Sapi mampu menghabiskan seluruh rumput di padang tersebut dalam <strong>2 jam</strong>. Kerbau dan kambing masing-masing membutuhkan <strong>3 jam</strong> dan <strong>4 jam</strong> untuk menghabiskan sendiri seluruh rumput.
+            </p>
+            <div class="stimulus-cards">
+              <div class="stimulus-item">
+                <strong>Sapi 🐮</strong>
+                <span>Durasi mandiri: <strong>2 jam</strong></span>
+                <span class="mono-pill">Laju: 1/2 bagian/jam</span>
+              </div>
+              <div class="stimulus-item">
+                <strong>Kerbau 🐃</strong>
+                <span>Durasi mandiri: <strong>3 jam</strong></span>
+                <span class="mono-pill">Laju: 1/3 bagian/jam</span>
+              </div>
+              <div class="stimulus-item">
+                <strong>Kambing 🐐</strong>
+                <span>Durasi mandiri: <strong>4 jam</strong></span>
+                <span class="mono-pill">Laju: 1/4 bagian/jam</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="steps-stack" data-ref="practice-list"></div>
+
+        <article class="summary-card" data-ref="practice-summary" data-state="closed">
+          <h3>Latihan Mandiri Selesai!</h3>
+          <p data-ref="summary-text"></p>
+          <button type="button" class="btn btn-hero-light" data-action="reset-practice">
+            Ulangi Latihan
+          </button>
+        </article>
+      </section>
+    </main>
+
+    <footer class="app-footer no-print">
+      <div class="footer-inner">
+        <div>
+          <strong>Perbandingan Berbalik Nilai • Media Ajar SMA</strong><br />
+          Dirancang berdasarkan referensi kurikulum matematika &amp; bank soal resmi.
+        </div>
+        <a
+          class="footer-link"
+          href="https://github.com/fakhri24/perbandingan-berbalik-nilai"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Repositori GitHub
+        </a>
+      </div>
+    </footer>
+
+    <!-- Dialog Native LKPD A4 -->
+    <dialog class="worksheet-dialog" data-ui="worksheet-dialog" closedby="any" aria-labelledby="judul-lkpd">
+      <div class="worksheet-toolbar no-print">
+        <strong>Pratinjau Lembar Kerja Peserta Didik (A4)</strong>
+        <form method="dialog" class="header-actions">
+          <button type="button" class="btn btn-primary" data-action="print-worksheet">
+            Cetak / Simpan PDF
+          </button>
+          <button type="submit" class="btn">Tutup</button>
+        </form>
+      </div>
+
+      <div class="worksheet-paper">
+        <div class="worksheet-kop">
+          <h2 id="judul-lkpd">LEMBAR KERJA PESERTA DIDIK (LKPD)</h2>
+          <div><strong>Materi: Perbandingan Berbalik Nilai &amp; Laju Kerja Simultan</strong></div>
+          <div>Matematika Wajib — Fase E (Kelas X) SMA | Kurikulum Merdeka</div>
+        </div>
+
+        <div class="worksheet-meta">
+          <div>
+            <div><strong>Nama Siswa:</strong> ______________________________</div>
+            <div><strong>Nomor Presensi:</strong> __________________________</div>
+          </div>
+          <div>
+            <div><strong>Kelas / Fase:</strong> ____________________________</div>
+            <div><strong>Tanggal:</strong> _________________________________</div>
+          </div>
+        </div>
+
+        <div class="worksheet-block">
+          <strong>Tujuan Pembelajaran:</strong>
+          <ul>
+            <li>Mengidentifikasi karakteristik relasi perbandingan berbalik nilai ($x \cdot y = k$).</li>
+            <li>Memodelkan dan menyelesaikan masalah kontekstual laju kerja (<em>work rate</em>) gabungan.</li>
+          </ul>
+        </div>
+
+        <div class="worksheet-block">
+          <strong>Rangkuman Rumus Inti:</strong>
+          <p>
+            Hasil kali konstan: $x \cdot y = k$ &nbsp;|&nbsp; Proporsi terbalik: $\frac{a_1}{a_2} = \frac{b_2}{b_1}$ &nbsp;|&nbsp; Laju gabungan: $\frac{1}{t_{\text{total}}} = \sum \frac{1}{t_i}$
+          </p>
+        </div>
+
+        <div class="worksheet-block">
+          <strong>Aktivitas 1: Analisis Grafik Mobil (Jarak Tetap)</strong>
+          <p>
+            Sebuah mobil melintasi jalan tol dengan pasangan $(t, v)$: (1 jam, 60 km/jam), (2 jam, 30 km/jam), (3 jam, 20 km/jam). Jika mobil melaju dengan kecepatan rata-rata 90 km/jam, tentukan waktu tempuhnya!
+          </p>
+          <div class="worksheet-box"><em>Ruang Uraian dan Langkah Pengerjaan Siswa:</em></div>
+        </div>
+
+        <div class="worksheet-block">
+          <strong>Aktivitas 2: Masalah Kontekstual Padang Rumput Pak Burhan</strong>
+          <p>
+            Sapi menghabiskan rumput dalam 2 jam, kerbau 3 jam, dan kambing 4 jam.
+          </p>
+          <ol>
+            <li>
+              Jika seluruh ternak dilepas bersamaan, dalam berapa jam rumput akan habis?
+              <div class="worksheet-box"><em>Langkah perhitungan laju gabungan:</em></div>
+            </li>
+            <li>
+              Kambing makan dahulu hingga 1/2 bagian habis, lalu digantikan sapi dan kerbau bersama untuk menghabiskan sisanya. Berapa total waktu dari awal sampai habis?
+              <div class="worksheet-box"><em>Langkah perhitungan tahap 1 dan tahap 2:</em></div>
+            </li>
+            <li>
+              Jika ketiganya makan bersamaan selama 20 menit, tentukan sisa bagian rumput!
+              <div class="worksheet-box"><em>Langkah perhitungan bagian sisa:</em></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="worksheet-sign">
+          <div>
+            <strong>Catatan / Umpan Balik Guru:</strong>
+            <div class="worksheet-box"></div>
+          </div>
+          <div>
+            <strong>Paraf Guru Pengampu:</strong>
+            <p><br /><br />________________________</p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- HTML5 Templates -->
+    <template data-ui="choice-option-template">
+      <button type="button" class="choice-btn" data-state="idle">
+        <span>
+          <span class="choice-key" data-ref="opt-key"></span>
+          <span data-ref="opt-label"></span>
+        </span>
+        <span data-ref="opt-status" aria-hidden="true"></span>
+      </button>
+    </template>
+
+    <template data-ui="practice-card-template">
+      <article class="panel-card">
+        <div class="q-head">
+          <div class="q-badge-row">
+            <span class="q-num" data-ref="q-number"></span>
+            <span class="score-label" data-ref="q-kicker"></span>
+          </div>
+          <span class="q-feedback" data-ref="q-feedback" data-state="closed"></span>
+        </div>
+        <p class="question-prompt" data-ref="q-text"></p>
+        <div class="options-grid-5" data-ref="q-options"></div>
+        <div class="q-footer">
+          <button type="button" class="btn btn-soft" data-action="toggle-practice-solution" aria-expanded="false"></button>
+          <span class="rumus-note" data-ref="q-key-hint" data-state="closed"></span>
+        </div>
+        <div class="solution-box" data-ref="q-solution" data-state="closed">
+          <strong data-ref="q-solution-heading"></strong>
+          <div class="steps-stack" data-ref="q-solution-steps"></div>
+          <div class="conclusion-bar" data-ref="q-final-answer"></div>
+        </div>
+      </article>
+    </template>
+
+    <template data-ui="solution-step-template">
+      <div class="step-card">
+        <strong data-ref="step-title"></strong>
+        <p data-ref="step-explanation"></p>
+        <div class="step-math" data-ref="step-math"></div>
+      </div>
+    </template>
   </body>
 </html>
